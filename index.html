@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Pur - Vente de Café d'Exception</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* Variables de couleurs café améliorées */
+        :root {
+            --cafe-noir: #2D1B0E;
+            --cafe-moyen: #4E342E;
+            --cafe-clair: #795548;
+            --cafe-doré: #D4A55E;
+            --cafe-creme: #E8D9C9;
+            --cafe-lait: #F5F0EB;
+            --vert-cafe: #1B5E20;
+            --vert-clair: #4CAF50;
+            --vert-doré: #8BC34A;
+            --blanc: #FFFFFF;
+            --texte: #2C2C2C;
+            --overlay: rgba(45, 27, 14, 0.85);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        /* Reset et styles de base améliorés */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        @supports (font-variation-settings: normal) {
+            * { font-family: 'Inter var', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        }
+
+        body {
+            background-color: var(--cafe-lait);
+            color: var(--texte);
+            line-height: 1.7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            background-color: var(--cafe-doré);
+            color: var(--cafe-noir);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header amélioré avec animation */
+        header {
+            background-color: var(--cafe-noir);
+            color: var(--blanc);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.7rem 0;
+            background-color: rgba(45, 27, 14, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--cafe-doré);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            color: var(--vert-clair);
+            font-size: 2.2rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-subtitle {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--cafe-creme);
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+
+        /* Navigation améliorée */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--cafe-creme);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        nav ul li a:hover {
+            color: var(--cafe-doré);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cafe-doré), var(--vert-clair));
+            bottom: 0;
+            left: 0;
+            transition: width 0.4s ease;
+            border-radius: 2px;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            color: var(--cafe-creme);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-icon:hover {
+            color: var(--cafe-doré);
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--vert-clair);
+            color: var(--blanc);
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--cafe-creme);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--cafe-doré);
+        }
+
+        /* Section Hero améliorée */
+        .hero {
+            background: linear-gradient(var(--overlay), var(--overlay)), 
+                        url('https://images.unsplash.com/photo-1498804103079-a6351b050096?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--blanc);
+            padding: 8rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(212, 165, 94, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, var(--cafe-doré), var(--cafe-creme));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--vert-cafe), var(--vert-clair));
+            color: var(--blanc);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--cafe-clair), var(--cafe-doré));
+            box-shadow: 0 5px 15px rgba(121, 85, 72, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 15px 25px rgba(121, 85, 72, 0.4);
+        }
+
+        /* Section Galerie améliorée */
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 3rem;
+            color: var(--cafe-noir);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, var(--cafe-doré), var(--vert-clair));
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: var(--cafe-moyen);
+            font-size: 1.1rem;
+        }
+
+        .gallery-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto 5rem;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            background-color: var(--cafe-noir);
+        }
+
+        .gallery-slides {
+            display: flex;
+            transition: transform 0.7s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, var(--overlay));
+            color: var(--blanc);
+            padding: 3rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s ease 0.3s;
+        }
+
+        .gallery-slide.active .slide-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .slide-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--cafe-doré);
+        }
+
+        .slide-content p {
+            font-size: 1.1rem;
+            max-width: 80%;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--cafe-noir);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-nav:hover {
+            background-color: var(--blanc);
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .prev-btn {
+            left: 30px;
+        }
+
+        .next-btn {
+            right: 30px;
+        }
+
+        .gallery-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--cafe-clair);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background-color: var(--cafe-doré);
+            transform: scale(1.3);
+            border-color: var(--cafe-doré);
+        }
+
+        .dot:hover {
+            background-color: var(--cafe-doré);
+            transform: scale(1.2);
+        }
+
+        /* Animation bouncing améliorée */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .bouncing {
+            animation: bounce 3s infinite ease-in-out;
+        }
+
+        /* Section Prix améliorée avec graphique */
+        .prices-section {
+            background-color: var(--blanc);
+            padding: 4rem 0;
+            margin-bottom: 5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prices-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--cafe-doré), var(--vert-clair), var(--cafe-doré));
+        }
+
+        .prices-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .price-chart-container {
+            background-color: var(--cafe-lait);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-title {
+            color: var(--cafe-noir);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .price-chart {
+            height: 250px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--cafe-creme);
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--cafe-doré), var(--cafe-clair));
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: var(--transition);
+            min-height: 10px;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.9;
+            transform: scaleY(1.05);
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--cafe-moyen);
+            font-weight: 600;
+        }
+
+        .chart-value {
+            position: absolute;
+            top: -30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-weight: 700;
+            color: var(--cafe-noir);
+            font-size: 0.9rem;
+        }
+
+        .price-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .price-card {
+            background-color: var(--cafe-lait);
+            border-radius: 15px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--vert-clair);
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .price-card.local {
+            border-left-color: var(--cafe-doré);
+        }
+
+        .price-card h3 {
+            color: var(--cafe-noir);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--cafe-creme);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed var(--cafe-creme);
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .price-name {
+            font-weight: 600;
+            color: var(--cafe-moyen);
+        }
+
+        .price-value {
+            font-weight: 800;
+            color: var(--vert-cafe);
+            font-size: 1.1rem;
+        }
+
+        .price-change {
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+
+        .price-up {
+            color: var(--vert-clair);
+        }
+
+        .price-down {
+            color: #f44336;
+        }
+
+        .price-update {
+            text-align: center;
+            margin-top: 2.5rem;
+            color: var(--cafe-moyen);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Section Types de Café */
+        .coffee-types {
+            background-color: var(--cafe-creme);
+            padding: 4rem 0;
+            margin-bottom: 5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .type-card {
+            background-color: var(--blanc);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .type-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .type-content {
+            padding: 2rem;
+        }
+
+        .type-content h3 {
+            color: var(--cafe-noir);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .type-content p {
+            color: var(--cafe-moyen);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .type-details {
+            display: flex;
+            justify-content: space-between;
+            background-color: var(--cafe-lait);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .type-detail {
+            text-align: center;
+        }
+
+        .type-detail .label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--cafe-clair);
+            margin-bottom: 5px;
+        }
+
+        .type-detail .value {
+            display: block;
+            font-weight: 700;
+            color: var(--cafe-noir);
+        }
+
+        /* Filtres pour produits */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.8rem;
+            background-color: var(--cafe-creme);
+            color: var(--cafe-moyen);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(135deg, var(--cafe-doré), var(--cafe-clair));
+            color: var(--blanc);
+            box-shadow: 0 5px 15px rgba(121, 85, 72, 0.3);
+        }
+
+        /* Section Produits améliorée */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .product-card {
+            background-color: var(--blanc);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--vert-clair);
+            color: var(--blanc);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .product-img-container {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.8rem;
+        }
+
+        .product-info h3 {
+            color: var(--cafe-noir);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .product-origin {
+            color: var(--cafe-doré);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-description {
+            color: var(--cafe-moyen);
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .product-price {
+            color: var(--vert-cafe);
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        .add-to-cart {
+            background-color: var(--cafe-clair);
+            color: var(--blanc);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--cafe-doré);
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* Panier latéral */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background-color: var(--blanc);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+            transition: right 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            background-color: var(--cafe-noir);
+            color: var(--blanc);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+            color: var(--cafe-doré);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--cafe-creme);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            color: var(--cafe-doré);
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--cafe-creme);
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 700;
+            color: var(--cafe-noir);
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-price {
+            color: var(--vert-cafe);
+            font-weight: 600;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: var(--cafe-creme);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--cafe-doré);
+            color: var(--blanc);
+        }
+
+        .cart-item-total {
+            font-weight: 700;
+            color: var(--cafe-noir);
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #f44336;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover {
+            transform: scale(1.2);
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            background-color: var(--cafe-lait);
+            border-top: 1px solid var(--cafe-creme);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--cafe-noir);
+            margin-bottom: 1.5rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--cafe-moyen);
+        }
+
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--cafe-creme);
+        }
+
+        /* Footer amélioré */
+        footer {
+            background-color: var(--cafe-noir);
+            color: var(--cafe-creme);
+            padding: 4rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--cafe-doré), var(--vert-clair));
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            color: var(--cafe-doré);
+            margin-bottom: 1.8rem;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--vert-clair);
+        }
+
+        .footer-column p {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: var(--cafe-creme);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--cafe-doré);
+            transform: translateX(5px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--blanc);
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--cafe-creme);
+        }
+
+        .newsletter-btn {
+            background-color: var(--vert-clair);
+            color: var(--blanc);
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--vert-cafe);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: var(--cafe-moyen);
+            border-radius: 50%;
+            color: var(--blanc);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--cafe-doré);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--cafe-moyen);
+            font-size: 0.9rem;
+            color: var(--cafe-clair);
+        }
+
+        /* Overlay pour le panier */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Design amélioré */
+        @media (max-width: 1200px) {
+            .prices-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .price-chart {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .gallery-slide img {
+                height: 500px;
+            }
+            
+            .slide-content {
+                padding: 2rem;
+            }
+            
+            .slide-content h3 {
+                font-size: 1.8rem;
+            }
+            
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: row;
+            }
+            
+            nav {
+                position: fixed;
+                top: 0;
+                right: -300px;
+                width: 280px;
+                height: 100%;
+                background-color: var(--cafe-noir);
+                z-index: 2000;
+                transition: right 0.4s ease;
+                padding-top: 80px;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            nav.active {
+                right: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 0 2rem;
+                gap: 0;
+            }
+            
+            nav ul li {
+                margin: 0;
+                border-bottom: 1px solid var(--cafe-moyen);
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 1.2rem 0;
+                font-size: 1.1rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                z-index: 2001;
+            }
+            
+            .cart-icon {
+                margin-right: 50px;
+            }
+            
+            .hero {
+                padding: 6rem 0;
+                background-attachment: scroll;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .gallery-slide img {
+                height: 400px;
+            }
+            
+            .slide-content {
+                padding: 1.5rem;
+            }
+            
+            .slide-content h3 {
+                font-size: 1.5rem;
+            }
+            
+            .slide-content p {
+                font-size: 1rem;
+                max-width: 100%;
+            }
+            
+            .gallery-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                width: 95%;
+                padding: 0 15px;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+                margin: 3rem 0 2rem;
+            }
+            
+            .gallery-slide img {
+                height: 300px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .filter-btn {
+                white-space: nowrap;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation pour les éléments au défilement */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header avec Navigation -->
+    <header id="mainHeader">
+        <div class="container header-container">
+            <a href="#accueil" class="logo">
+                <i class="fas fa-coffee"></i>
+                <div class="logo-text">
+                    <span>Café Pur</span>
+                    <span class="logo-subtitle">D'EXCEPTION</span>
+                </div>
+            </a>
+            
+            <div class="nav-container">
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#galerie">Galerie</a></li>
+                        <li><a href="#types">Types de Café</a></li>
+                        <li><a href="#prix">Prix du Café</a></li>
+                        <li><a href="#produits">Nos Cafés</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Overlay pour le panier -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Panier latéral -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Votre Panier</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Les articles du panier seront ajoutés dynamiquement -->
+            <div class="empty-cart">
+                <i class="fas fa-coffee"></i>
+                <p>Votre panier est vide</p>
+                <p>Ajoutez des cafés pour commencer votre commande</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">$0.00</span>
+            </div>
+            <button class="btn checkout-btn" id="checkoutBtn">
+                <i class="fas fa-lock"></i> Commander Maintenant
+            </button>
+        </div>
+    </div>
+
+    <!-- Section Hero -->
+    <section class="hero" id="accueil">
+        <div class="container hero-content">
+            <h1 class="animate__animated animate__fadeInDown">L'Art du Café d'Exception</h1>
+            <p class="animate__animated animate__fadeIn animate__delay-1s">Découvrez notre sélection exclusive de cafés grains purs, cultivés avec passion dans les meilleures régions du monde. Chaque grain raconte une histoire de terroir, de savoir-faire et d'engagement pour la qualité.</p>
+            <div class="animate__animated animate__fadeInUp animate__delay-2s">
+                <a href="#produits" class="btn">Découvrir nos cafés <i class="fas fa-arrow-right"></i></a>
+                <a href="#galerie" class="btn btn-secondary" style="margin-left: 15px;">Voir la galerie <i class="fas fa-images"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Galerie -->
+    <section id="galerie">
+        <div class="container">
+            <h2 class="section-title fade-in">Notre Galerie Café</h2>
+            <p class="section-subtitle fade-in">Parcourez notre collection visuelle qui retrace le parcours du café, de la culture à votre tasse. Des images interactives avec effet de rebondissement.</p>
+            
+            <div class="gallery-container fade-in">
+                <div class="gallery-slides" id="gallerySlides">
+                    <!-- Les slides seront ajoutés dynamiquement par JavaScript -->
+                </div>
+                <button class="gallery-nav prev-btn" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="gallery-nav next-btn" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="gallery-dots" id="galleryDots">
+                    <!-- Les dots seront ajoutés dynamiquement par JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Types de Café -->
+    <section class="coffee-types" id="types">
+        <div class="container">
+            <h2 class="section-title fade-in">Les Différents Types de Café</h2>
+            <p class="section-subtitle fade-in">Découvrez la diversité des cafés à travers le monde. Chaque type a ses caractéristiques uniques de culture, de goût et de préparation.</p>
+            
+            <div class="types-grid">
+                <div class="type-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Café Arabica" class="type-img">
+                    <div class="type-content">
+                        <h3><i class="fas fa-mountain"></i> Café Arabica</h3>
+                        <p>L'Arabica est le café le plus apprécié au monde, représentant 60-70% de la production mondiale. Cultivé à haute altitude (600-2000m), il offre une saveur douce et aromatique avec une acidité équilibrée.</p>
+                        <div class="type-details">
+                            <div class="type-detail">
+                                <span class="label">Altitude</span>
+                                <span class="value">600-2000m</span>
+                            </div>
+                            <div class="type-detail">
+                                <span class="label">Teneur en caféine</span>
+                                <span class="value">0.8-1.4%</span>
+                            </div>
+                            <div class="type-detail">
+                                <span class="label">Température</span>
+                                <span class="value">15-24°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="type-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Café Robusta" class="type-img">
+                    <div class="type-content">
+                        <h3><i class="fas fa-fire"></i> Café Robusta</h3>
+                        <p>Le Robusta est plus robuste et résistant aux maladies. Il contient deux fois plus de caféine que l'Arabica et offre un goût plus corsé et amer. Idéal pour les expressos grâce à sa crème abondante.</p>
+                        <div class="type-details">
+                            <div class="type-detail">
+                                <span class="label">Altitude</span>
+                                <span class="value">0-800m</span>
+                            </div>
+                            <div class="type-detail">
+                                <span class="label">Teneur en caféine</span>
+                                <span class="value">1.7-4.0%</span>
+                            </div>
+                            <div class="type-detail">
+                                <span class="label">Température</span>
+                                <span class="value">24-30°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="type-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Café Liberica" class="type-img">
+                    <div class="type-content">
+                        <h3><i class="fas fa-leaf"></i> Café Liberica</h3>
+                        <p>Le Liberica est une variété rare originaire d'Afrique de l'Ouest. Ses grains sont asymétriques et plus grands que les autres variétés. Il offre un arôme floral et fumé unique, très apprécié en Asie du Sud-Est.</p>
+                        <div class="type-details">
+                            <div class="type-detail">
+                                <span class="label">Altitude</span>
+                                <span class="value">200-600m</span>
+                            </div>
+                            <div class="type-detail">
+                                <span class="label">Teneur en caféine</span>
+                                <span class="value">1.2-1.5%</span>
+                            </div>
+                            <div class="type-detail">
+                                <span class="label">Taille des grains</span>
+                                <span class="value">Grande</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="type-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Café Excelsa" class="type-img">
+                    <div class="type-content">
+                        <h3><i class="fas fa-star"></i> Café Excelsa</h3>
+                        <p>L'Excelsa est souvent classé comme une sous-variété du Liberica. Il pousse principalement en Asie du Sud-Est et représente moins de 1% de la production mondiale. Son goût complexe combine des notes fruitées et épicées.</p>
+                        <div class="type-details">
+                            <div class="type-detail">
+                                <span class="label">Altitude</span>
+                                <span class="value">600-1200m</span>
+                            </div>
+                            <div class="type-detail">
+                                <span class="label">Production</span>
+                                <span class="value"><1% mondiale</span>
+                            </div>
+                            <div class="type-detail">
+                                <span class="label">Région</span>
+                                <span class="value">Asie du Sud-Est</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Prix en Temps Réel -->
+    <section class="prices-section" id="prix">
+        <div class="container">
+            <h2 class="section-title fade-in">Prix du Café en Temps Réel</h2>
+            <p class="section-subtitle fade-in">Suivez les fluctuations du marché mondial et local du café. Les prix sont actualisés en temps réel avec graphique interactif.</p>
+            
+            <div class="prices-container fade-in">
+                <div class="price-chart-container">
+                    <h3 class="chart-title">Évolution du prix de l'Arabica (30 derniers jours)</h3>
+                    <div class="price-chart" id="priceChart">
+                        <!-- Les barres du graphique seront ajoutées dynamiquement -->
+                    </div>
+                </div>
+                
+                <div class="price-cards">
+                    <div class="price-card">
+                        <h3><i class="fas fa-globe-americas"></i> Marché Mondial</h3>
+                        <div class="price-item">
+                            <span class="price-name">Arabica (Brésil)</span>
+                            <span class="price-value">$4.25/kg <span class="price-change price-up">+2.3%</span></span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-name">Robusta (Vietnam)</span>
+                            <span class="price-value">$2.80/kg <span class="price-change price-down">-1.5%</span></span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-name">Arabica (Colombie)</span>
+                            <span class="price-value">$5.10/kg <span class="price-change price-up">+3.7%</span></span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-name">Blue Mountain (Jamaïque)</span>
+                            <span class="price-value">$12.75/kg <span class="price-change price-up">+0.8%</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="price-card local">
+                        <h3><i class="fas fa-map-marker-alt"></i> Marché Local</h3>
+                        <div class="price-item">
+                            <span class="price-name">Café de forêt (Ouest)</span>
+                            <span class="price-value">$6.50/kg <span class="price-change price-up">+1.2%</span></span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-name">Café de montagne (Nord)</span>
+                            <span class="price-value">$7.20/kg <span class="price-change price-up">+2.1%</span></span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-name">Café biologique (Sud)</span>
+                            <span class="price-value">$8.90/kg <span class="price-change price-up">+4.5%</span></span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-name">Café équitable (Centre)</span>
+                            <span class="price-value">$7.80/kg <span class="price-change price-down">-0.9%</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-update fade-in">
+                <i class="fas fa-sync-alt"></i>
+                <p>Dernière mise à jour : <span id="updateTime">Aujourd'hui à 10:30</span> • Prochaine mise à jour dans : <span id="countdown">00:59</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Produits avec filtres -->
+    <section id="produits">
+        <div class="container">
+            <h2 class="section-title fade-in">Nos Cafés d'Exception</h2>
+            <p class="section-subtitle fade-in">Chaque café que nous proposons est sélectionné pour son goût unique, son arôme envoûtant et son histoire particulière.</p>
+            
+            <div class="filters fade-in">
+                <button class="filter-btn active" data-filter="all">Tous les cafés</button>
+                <button class="filter-btn" data-filter="arabica">100% Arabica</button>
+                <button class="filter-btn" data-filter="robusta">Robusta</button>
+                <button class="filter-btn" data-filter="bio">Biologique</button>
+                <button class="filter-btn" data-filter="equitable">Équitable</button>
+                <button class="filter-btn" data-filter="premium">Premium</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Les produits seront ajoutés dynamiquement par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Café Pur</h3>
+                    <p>Depuis 2010, nous nous engageons à vous offrir les meilleurs cafés grains purs, directement des producteurs passionnés.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="#accueil"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="#galerie"><i class="fas fa-chevron-right"></i> Galerie</a></li>
+                        <li><a href="#types"><i class="fas fa-chevron-right"></i> Types de Café</a></li>
+                        <li><a href="#prix"><i class="fas fa-chevron-right"></i> Prix du Café</a></li>
+                        <li><a href="#produits"><i class="fas fa-chevron-right"></i> Nos Cafés</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Rue du Café, Paris</a></li>
+                        <li><a href="tel:+33123456789"><i class="fas fa-phone"></i> +33 1 23 45 67 89</a></li>
+                        <li><a href="mailto:contact@cafepur.fr"><i class="fas fa-envelope"></i> contact@cafepur.fr</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Lun-Ven: 9h-18h</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Inscrivez-vous pour recevoir nos offres exclusives et les nouveautés.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" class="newsletter-input" placeholder="Votre email" required>
+                        <button type="submit" class="newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Café Pur. Tous droits réservés. | Site créé avec passion pour les amateurs de café.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Données pour la galerie améliorée
+        const galleryData = [
+            {
+                image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                title: "Récolte Manuelle",
+                description: "La récolte manuelle assure que seuls les grains parfaitement mûrs sont cueillis, garantissant une qualité optimale."
+            },
+            {
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                title: "Séchage au Soleil",
+                description: "Le séchage naturel au soleil permet aux grains de développer leurs arômes complexes tout en préservant leurs qualités intrinsèques."
+            },
+            {
+                image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                title: "Tri et Sélection",
+                description: "Chaque grain est soigneusement trié à la main pour éliminer les imperfections et assurer une uniformité parfaite."
+            },
+            {
+                image: "https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                title: "Torréfaison Artisanale",
+                description: "Notre torréfaction lente à basse température préserve les nuances aromatiques délicates de chaque origine."
+            },
+            {
+                image: "https://images.unsplash.com/photo-1587734195507-6f5e8a2543c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                title: "Dégustation Expert",
+                description: "Chaque lot est dégusté par nos experts pour garantir la qualité et la constance de nos cafés."
+            }
+        ];
+
+        // Données pour les produits améliorés avec images différentes
+        const productsData = [
+            {
+                id: 1,
+                image: "https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                name: "Arabica Brésilien",
+                origin: "Brésil, Minas Gerais",
+                description: "Café doux avec des notes prononcées de noisette et de chocolat noir. Acidité équilibrée et corps velouté.",
+                price: 24.99,
+                category: ["arabica"],
+                badge: "Populaire",
+                type: "arabica"
+            },
+            {
+                id: 2,
+                image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                name: "Robusta Vietnamien",
+                origin: "Vietnam, Central Highlands",
+                description: "Café corsé avec un arôme puissant et une belle crème persistante. Notes de cacao et d'épices douces.",
+                price: 18.50,
+                category: ["robusta"],
+                badge: "",
+                type: "robusta"
+            },
+            {
+                id: 3,
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                name: "Bourbon Rwandais",
+                origin: "Rwanda, Kivu",
+                description: "Café équilibré avec des notes fruitées de fraise et florales de jasmin. Acidité vive et finale propre.",
+                price: 32.75,
+                category: ["arabica", "bio", "equitable"],
+                badge: "Bio",
+                type: "arabica"
+            },
+            {
+                id: 4,
+                image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                name: "Blue Mountain Jamaïcain",
+                origin: "Jamaïque, Blue Mountains",
+                description: "Café d'exception avec des notes douces de noix et une acidité subtile. Arôme délicat et corps moyen.",
+                price: 89.99,
+                category: ["arabica", "premium"],
+                badge: "Premium",
+                type: "arabica"
+            },
+            {
+                id: 5,
+                image: "https://images.unsplash.com/photo-1498804103079-a6351b050096?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                name: "Ethiopian Yirgacheffe",
+                origin: "Éthiopie, Sidamo",
+                description: "Café floral et fruité avec des notes de bergamote et de pêche. Acidité vive et finale thé-like.",
+                price: 28.50,
+                category: ["arabica", "bio"],
+                badge: "Nouveau",
+                type: "arabica"
+            },
+            {
+                id: 6,
+                image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                name: "Colombian Supremo",
+                origin: "Colombie, Antioquia",
+                description: "Café équilibré avec des notes de caramel et d'amande. Acidité moyenne et corps rond.",
+                price: 26.25,
+                category: ["arabica", "equitable"],
+                badge: "Équitable",
+                type: "arabica"
+            },
+            {
+                id: 7,
+                image: "https://images.unsplash.com/photo-1570598912132-0ba1dc952b7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                name: "Liberica de Malaisie",
+                origin: "Malaisie, Johor",
+                description: "Café rare aux notes fumées et florales uniques. Corps plein et arôme intense.",
+                price: 45.50,
+                category: ["premium"],
+                badge: "Rare",
+                type: "liberica"
+            },
+            {
+                id: 8,
+                image: "https://images.unsplash.com/photo-1551030173-122a2d4cb0e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                name: "Excelsa des Philippines",
+                origin: "Philippines, Luzon",
+                description: "Café complexe avec des notes fruitées et épicées. Acidité moyenne et arôme persistant.",
+                price: 38.75,
+                category: ["premium"],
+                badge: "Exclusif",
+                type: "excelsa"
+            }
+        ];
+
+        // Données pour le panier
+        let cart = [];
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Fonction pour initialiser la galerie
+        function initGallery() {
+            const gallerySlides = document.getElementById('gallerySlides');
+            const galleryDots = document.getElementById('galleryDots');
+            
+            // Créer les slides et les dots
+            galleryData.forEach((slide, index) => {
+                // Créer le slide
+                const slideElement = document.createElement('div');
+                slideElement.className = `gallery-slide ${index === 0 ? 'active' : ''}`;
+                slideElement.innerHTML = `
+                    <img src="${slide.image}" alt="${slide.title}" class="${index === 0 ? 'bouncing' : ''}">
+                    <div class="slide-content">
+                        <h3>${slide.title}</h3>
+                        <p>${slide.description}</p>
+                    </div>
+                `;
+                gallerySlides.appendChild(slideElement);
+                
+                // Créer le dot
+                const dotElement = document.createElement('div');
+                dotElement.className = `dot ${index === 0 ? 'active' : ''}`;
+                dotElement.dataset.index = index;
+                dotElement.addEventListener('click', () => goToSlide(index));
+                galleryDots.appendChild(dotElement);
+            });
+            
+            // Démarrer le carrousel automatique
+            startSlideShow();
+        }
+
+        // Fonction pour initialiser les produits
+        function initProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            
+            productsData.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = `product-card fade-in ${product.category.join(' ')}`;
+                productElement.dataset.category = product.category.join(' ');
+                productElement.dataset.type = product.type;
+                productElement.innerHTML = `
+                    ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    <div class="product-img-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-origin">
+                            <i class="fas fa-globe-americas"></i> ${product.origin}
+                            <span style="margin-left: 10px; padding: 2px 8px; background: var(--cafe-creme); border-radius: 10px; font-size: 0.8rem; color: var(--cafe-moyen);">
+                                ${product.type.charAt(0).toUpperCase() + product.type.slice(1)}
+                            </span>
+                        </div>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-footer">
+                            <div class="product-price">$${product.price.toFixed(2)}/kg</div>
+                            <button class="add-to-cart" data-id="${product.id}">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productElement);
+            });
+            
+            // Ajouter les événements aux boutons "Ajouter au panier"
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.dataset.id);
+                    addToCart(productId);
+                    
+                    // Animation du bouton
+                    this.innerHTML = '<i class="fas fa-check"></i>';
+                    this.style.backgroundColor = '#4CAF50';
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-plus"></i>';
+                        this.style.backgroundColor = '';
+                    }, 1000);
+                });
+            });
+        }
+
+        // Fonction pour initialiser le graphique de prix
+        function initPriceChart() {
+            const priceChart = document.getElementById('priceChart');
+            const prices = [4.0, 4.1, 4.05, 4.15, 4.2, 4.18, 4.25, 4.3, 4.28, 4.32, 
+                           4.3, 4.25, 4.2, 4.22, 4.25, 4.28, 4.3, 4.32, 4.35, 4.38,
+                           4.35, 4.32, 4.3, 4.28, 4.25, 4.23, 4.2, 4.22, 4.25, 4.25];
+            
+            const maxPrice = Math.max(...prices);
+            
+            prices.forEach((price, index) => {
+                const barHeight = (price / maxPrice) * 100;
+                const barElement = document.createElement('div');
+                barElement.className = 'chart-bar';
+                barElement.style.height = `${barHeight}%`;
+                barElement.innerHTML = `
+                    <div class="chart-value">$${price.toFixed(2)}</div>
+                    <div class="chart-label">J${index + 1}</div>
+                `;
+                priceChart.appendChild(barElement);
+            });
+        }
+
+        // Fonction pour gérer le panier
+        function addToCart(productId) {
+            const product = productsData.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            showNotification(`${product.name} ajouté au panier`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotalPrice = document.getElementById('cartTotalPrice');
+            
+            // Mettre à jour le compteur du panier
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Mettre à jour les articles du panier
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-coffee"></i>
+                        <p>Votre panier est vide</p>
+                        <p>Ajoutez des cafés pour commencer votre commande</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = '';
+                let totalPrice = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    totalPrice += itemTotal;
+                    
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.className = 'cart-item';
+                    cartItemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}/kg</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                                <span>${item.quantity} kg</span>
+                                <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                            </div>
+                        </div>
+                        <div class="cart-item-total">$${itemTotal.toFixed(2)}</div>
+                        <button class="remove-item" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    cartItems.appendChild(cartItemElement);
+                });
+                
+                // Ajouter les événements aux boutons de quantité et de suppression
+                document.querySelectorAll('.decrease').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const productId = parseInt(this.dataset.id);
+                        const item = cart.find(item => item.id === productId);
+                        if (item.quantity > 1) {
+                            item.quantity -= 1;
+                        } else {
+                            removeFromCart(productId);
+                        }
+                        updateCartDisplay();
+                    });
+                });
+                
+                document.querySelectorAll('.increase').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const productId = parseInt(this.dataset.id);
+                        const item = cart.find(item => item.id === productId);
+                        item.quantity += 1;
+                        updateCartDisplay();
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const productId = parseInt(this.dataset.id);
+                        removeFromCart(productId);
+                    });
+                });
+                
+                cartTotalPrice.textContent = `$${totalPrice.toFixed(2)}`;
+            }
+        }
+
+        // Fonction pour afficher une notification
+        function showNotification(message) {
+            // Créer l'élément de notification
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            // Ajouter des styles pour la notification
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--vert-cafe), var(--vert-clair));
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                z-index: 3000;
+                transform: translateX(150%);
+                transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Afficher la notification
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 10);
+            
+            // Masquer la notification après 3 secondes
+            setTimeout(() => {
+                notification.style.transform = 'translateX(150%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+        // Fonction pour démarrer le carrousel automatique
+        function startSlideShow() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(() => {
+                nextSlide();
+            }, 6000);
+        }
+
+        // Fonction pour aller au slide suivant
+        function nextSlide() {
+            const totalSlides = galleryData.length;
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateGallery();
+        }
+
+        // Fonction pour aller au slide précédent
+        function prevSlide() {
+            const totalSlides = galleryData.length;
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateGallery();
+        }
+
+        // Fonction pour aller à un slide spécifique
+        function goToSlide(index) {
+            currentSlide = index;
+            updateGallery();
+            startSlideShow();
+        }
+
+        // Fonction pour mettre à jour la galerie
+        function updateGallery() {
+            const gallerySlides = document.getElementById('gallerySlides');
+            const dots = document.querySelectorAll('.dot');
+            const images = document.querySelectorAll('.gallery-slide img');
+            const slides = document.querySelectorAll('.gallery-slide');
+            
+            // Déplacer le carrousel
+            gallerySlides.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Mettre à jour les dots actifs
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+            
+            // Mettre à jour les slides actifs
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            
+            // Appliquer l'animation bouncing à l'image active
+            images.forEach((img, index) => {
+                if (index === currentSlide) {
+                    img.classList.add('bouncing');
+                } else {
+                    img.classList.remove('bouncing');
+                }
+            });
+        }
+
+        // Fonction pour simuler la mise à jour des prix
+        function updatePrices() {
+            const updateTimeElement = document.getElementById('updateTime');
+            const now = new Date();
+            const timeString = `Aujourd'hui à ${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
+            updateTimeElement.textContent = timeString;
+            
+            // Simuler des variations de prix
+            const priceElements = document.querySelectorAll('.price-value');
+            priceElements.forEach(element => {
+                const priceText = element.childNodes[0].nodeValue.trim();
+                const currentPrice = parseFloat(priceText.replace('$', ''));
+                const variation = (Math.random() - 0.5) * 0.8;
+                const newPrice = Math.max(1, currentPrice + variation);
+                
+                // Mettre à jour le prix
+                element.childNodes[0].nodeValue = `$${newPrice.toFixed(2)}/kg `;
+                
+                // Mettre à jour l'indicateur de changement
+                const changeElement = element.querySelector('.price-change');
+                if (variation > 0) {
+                    changeElement.textContent = `+${variation.toFixed(1)}%`;
+                    changeElement.className = 'price-change price-up';
+                } else {
+                    changeElement.textContent = `${variation.toFixed(1)}%`;
+                    changeElement.className = 'price-change price-down';
+                }
+            });
+        }
+
+        // Fonction pour gérer le compte à rebours
+        function updateCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            let seconds = 60;
+            
+            setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 60;
+                    updatePrices();
+                }
+                countdownElement.textContent = `00:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Fonction pour gérer les filtres
+        function initFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Mettre à jour le bouton actif
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    
+                    // Filtrer les produits
+                    productCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category.includes(filter)) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        }
+
+        // Fonction pour gérer l'animation au défilement
+        function initScrollAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // Fonction pour gérer l'effet de header au défilement
+        function initHeaderScroll() {
+            const header = document.getElementById('mainHeader');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Initialisation lorsque la page est chargée
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser les composants
+            initGallery();
+            initProducts();
+            initPriceChart();
+            initFilters();
+            initScrollAnimations();
+            initHeaderScroll();
+            
+            // Mettre à jour les prix
+            updatePrices();
+            updateCountdown();
+            
+            // Ajouter les événements aux boutons de navigation de la galerie
+            document.getElementById('prevBtn').addEventListener('click', () => {
+                prevSlide();
+                startSlideShow();
+            });
+            
+            document.getElementById('nextBtn').addEventListener('click', () => {
+                nextSlide();
+                startSlideShow();
+            });
+            
+            // Gérer le panier
+            const cartIcon = document.getElementById('cartIcon');
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const closeCart = document.getElementById('closeCart');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            cartIcon.addEventListener('click', () => {
+                cartSidebar.classList.add('open');
+                cartOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeCart.addEventListener('click', () => {
+                cartSidebar.classList.remove('open');
+                cartOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            cartOverlay.addEventListener('click', () => {
+                cartSidebar.classList.remove('open');
+                cartOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            checkoutBtn.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    showNotification('Votre panier est vide');
+                } else {
+                    showNotification('Commande passée avec succès!');
+                    cart = [];
+                    updateCartDisplay();
+                    cartSidebar.classList.remove('open');
+                    cartOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // Menu mobile
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Fermer le menu mobile lorsqu'on clique sur un lien
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    document.body.style.overflow = '';
+                });
+            });
+            
+            // Newsletter form
+            const newsletterForm = document.getElementById('newsletterForm');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('.newsletter-input').value;
+                showNotification(`Merci! Vous êtes inscrit avec: ${email}`);
+                this.reset();
+            });
+            
+            // Mettre à jour les prix toutes les 60 secondes
+            setInterval(updatePrices, 60000);
+        });
+    </script>
+</body>
+</html>
